@@ -13,15 +13,50 @@ import tools
 
 st.set_page_config(
     page_title="우리 학교 AI 사서",
-    page_icon="📚",
+    page_icon="🌸",
     layout="centered"
 )
 
-st.title("📚 우리 학교 AI 사서")
-
-st.caption(
-    "여러분의 관심 분야와 진로에 맞는 책을 찾아드립니다."
-)
+st.markdown("""
+<style>
+.stApp {background: linear-gradient(145deg,#fff0f6,#fce7f3 55%,#f3e8ff);color:#713653;}
+[data-testid="stSidebar"] {background:linear-gradient(180deg,#fce7f3,#fff5fa);}
+[data-testid="stSidebar"] p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 {color:#713653;}
+.block-container {max-width:900px;padding-top:2.5rem;}
+.library-hero {position:relative;overflow:hidden;background:linear-gradient(125deg,#be397b,#db659e,#a66bc6);color:white;border-radius:30px;padding:36px;box-shadow:0 12px 32px #c54b8a30;margin-bottom:22px;}
+.library-hero h1 {color:white;font-size:clamp(1.8rem,4vw,2.8rem);padding:10px 0;}
+.library-hero p {color:#fff5fa;margin:0;}
+.library-brand {font-size:.75rem;letter-spacing:.18em;font-weight:700;}
+.library-guide {background:#ffffffcc;color:#713653;border:1px solid #f5c3dc;border-radius:24px;padding:22px;margin-bottom:20px;}
+.library-guide strong {color:#a72c6c;}
+.question-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.question-card {background:#fff0f7;border:1px solid #f6c6df;border-radius:16px;padding:15px;font-size:.9rem;}
+.question-card b {display:block;font-size:1.05rem;margin-bottom:6px;}
+[data-testid="stChatMessage"] {background:#fffafd;color:#713653;border:1px solid #f5c3dc;border-radius:22px;padding:16px;margin-bottom:12px;}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {background:#fce0ee;}
+[data-testid="stChatMessage"] p {color:#713653;}
+.stButton > button {background:linear-gradient(110deg,#b83277,#d64c91);color:white;border:0;border-radius:24px;font-weight:700;min-height:44px;}
+.stButton > button:hover {background:#a72c6c;color:white;}
+.snow-layer {position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+.snow-layer span {position:absolute;top:-40px;color:white;text-shadow:0 0 5px #d59ac4;opacity:.85;animation:snowfall linear infinite;}
+@keyframes snowfall {0% {transform:translate(0,-5vh) rotate(0deg);} 100% {transform:translate(45px,110vh) rotate(240deg);}}
+@media(prefers-reduced-motion:reduce) {.snow-layer {display:none;}}
+@media(max-width:600px) {.library-hero {padding:24px;}.question-grid {grid-template-columns:1fr;}.block-container {padding-top:1.5rem;}}
+</style>
+<div class="snow-layer" aria-hidden="true"><span style="left:0%;animation-duration:8s;animation-delay:-0.0s;font-size:12px">❄</span><span style="left:37%;animation-duration:9s;animation-delay:-1.7s;font-size:17px">❄</span><span style="left:74%;animation-duration:10s;animation-delay:-3.4s;font-size:22px">❄</span><span style="left:11%;animation-duration:11s;animation-delay:-5.1s;font-size:27px">❄</span><span style="left:48%;animation-duration:12s;animation-delay:-6.8s;font-size:12px">❄</span><span style="left:85%;animation-duration:13s;animation-delay:-8.5s;font-size:17px">❄</span><span style="left:22%;animation-duration:14s;animation-delay:-10.2s;font-size:22px">❄</span><span style="left:59%;animation-duration:15s;animation-delay:-11.9s;font-size:27px">❄</span><span style="left:96%;animation-duration:16s;animation-delay:-13.6s;font-size:12px">❄</span><span style="left:33%;animation-duration:8s;animation-delay:-15.3s;font-size:17px">❄</span><span style="left:70%;animation-duration:9s;animation-delay:-17.0s;font-size:22px">❄</span><span style="left:7%;animation-duration:10s;animation-delay:-18.7s;font-size:27px">❄</span><span style="left:44%;animation-duration:11s;animation-delay:-20.4s;font-size:12px">❄</span><span style="left:81%;animation-duration:12s;animation-delay:-22.1s;font-size:17px">❄</span><span style="left:18%;animation-duration:13s;animation-delay:-23.8s;font-size:22px">❄</span><span style="left:55%;animation-duration:14s;animation-delay:-25.5s;font-size:27px">❄</span><span style="left:92%;animation-duration:15s;animation-delay:-27.2s;font-size:12px">❄</span><span style="left:29%;animation-duration:16s;animation-delay:-28.9s;font-size:17px">❄</span><span style="left:66%;animation-duration:8s;animation-delay:-30.6s;font-size:22px">❄</span><span style="left:3%;animation-duration:9s;animation-delay:-32.3s;font-size:27px">❄</span><span style="left:40%;animation-duration:10s;animation-delay:-34.0s;font-size:12px">❄</span><span style="left:77%;animation-duration:11s;animation-delay:-35.7s;font-size:17px">❄</span><span style="left:14%;animation-duration:12s;animation-delay:-37.4s;font-size:22px">❄</span><span style="left:51%;animation-duration:13s;animation-delay:-39.1s;font-size:27px">❄</span><span style="left:88%;animation-duration:14s;animation-delay:-40.8s;font-size:12px">❄</span><span style="left:25%;animation-duration:15s;animation-delay:-42.5s;font-size:17px">❄</span><span style="left:62%;animation-duration:16s;animation-delay:-44.2s;font-size:22px">❄</span><span style="left:99%;animation-duration:8s;animation-delay:-45.9s;font-size:27px">❄</span><span style="left:36%;animation-duration:9s;animation-delay:-47.6s;font-size:12px">❄</span><span style="left:73%;animation-duration:10s;animation-delay:-49.3s;font-size:17px">❄</span></div>
+<div class="library-hero">
+<div class="library-brand">BUPYEONG HIGH SCHOOL · WINTER LIBRARY</div>
+<h1>💗 나만의 AI 도서관</h1>
+<p>🐰 눈꽃 사서와 함께 꿈을 찾아가는 따뜻한 책 여행</p>
+</div>
+<div class="library-guide">
+<strong>🎀 오늘은 어떤 꿈을 찾아볼까요?</strong>
+<div class="question-grid">
+<div class="question-card"><b>🌙 우주 여행</b>우주 관련 진로에 맞는 책을 추천해 줘.</div>
+<div class="question-card"><b>🤖 AI 탐험</b>인공지능을 처음 배우려면 어떤 책이 좋을까?</div>
+<div class="question-card"><b>🌷 생명과학</b>환경과 생명과학에 관한 책을 찾아줘.</div>
+</div></div>
+""", unsafe_allow_html=True)
 
 
 # =====================================
@@ -119,7 +154,9 @@ if "messages" not in st.session_state:
 
 with st.sidebar:
 
-    st.header("⚙️ AI 사서 설정")
+    st.header("🔐 AI 사서 연결")
+
+    st.caption("두 인증키를 입력한 뒤 연결 버튼을 눌러 주세요.")
 
     gemini_key = st.text_input(
         "Gemini API 인증키",
@@ -138,7 +175,7 @@ with st.sidebar:
 
     st.divider()
 
-    st.subheader("사용 가능한 도구")
+    st.subheader("🔎 AI 사서의 검색 도구")
 
     st.write("📘 학교 도서 검색")
     st.write("🔍 외부 도서 검색")
@@ -224,7 +261,7 @@ if connect_button:
 
 if "chat" in st.session_state:
 
-    st.sidebar.success("AI 사서 준비 완료")
+    st.sidebar.success("● AI 사서 준비 완료")
 
 else:
 
@@ -272,7 +309,7 @@ if reset_button:
 
 for message in st.session_state.messages:
 
-    with st.chat_message(message["role"]):
+    with st.chat_message(message["role"], avatar="🐰" if message["role"] == "assistant" else "👤"):
 
         st.markdown(message["content"])
 
@@ -306,12 +343,12 @@ if question:
     })
 
     # 학생 질문 화면 출력
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar="👤"):
 
         st.write(question)
 
     # AI 사서 답변 영역
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar="🐰"):
 
         with st.spinner("AI 사서가 책을 찾고 있습니다..."):
 
